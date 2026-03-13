@@ -1,0 +1,84 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+env/
+build/
+develop-eggs/
+dist/
+eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+.eggs/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Pycharm project files
+.idea/
+
+# PyTest cache
+.pytest_cache/
+
+# Coverage
+.coverage
+coverage.xml
+
+# Tox
+.tox/
+.cache/
+.python-version
+
+# VirtualEnv
+.venv/
+
+# Developers
+*.sw*
+manage.py
+.DS_Store
+
+# example database
+drf_example
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.Python
+.venv/
+venv/
+env/
+pip-wheel-metadata/
+build/
+dist/
+
+# Django-specific
+*.sqlite3
+local_settings.py  # Or other sensitive config files not meant for repo
+/static_collected/ # Collected static files can be generated on deployment
+/media/            # User-uploaded media files (can be large, should be backed up elsewhere)
+
+# IDE/Editor specific (example for VS Code and PyCharm)
+.idea/
+.vscode/
+*.swp
+
+# OS-specific
+.DS_Store
+Thumbs.dbq
+
+.sqlite3
+.venv
+.idea
