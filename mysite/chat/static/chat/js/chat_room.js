@@ -1,3 +1,5 @@
+import { getCookie } from "./utils.js";
+
 const username = JSON.parse(document.getElementById("username").textContent);
 const room_name = JSON.parse(document.getElementById("room_name").textContent);
 const room_id = JSON.parse(document.getElementById("room_id").textContent);
@@ -39,12 +41,6 @@ ws.onmessage = e=>{
 };
 
 // CSRF
-function getCookie(name){
-    return document.cookie.split("; ")
-        .find(c=>c.startsWith(name+"="))
-        ?.split("=")[1];
-}
-
 const csrftoken = getCookie("csrftoken");
 
 // SEND MESSAGE

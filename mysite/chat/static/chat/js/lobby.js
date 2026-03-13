@@ -1,13 +1,9 @@
+import { getCookie } from "./utils.js";
+
 const roomInput = document.getElementById("room");
 const createBtn = document.getElementById("create");
 const findBtn = document.getElementById("find");
 
-
-function getCookie(name){
-    return document.cookie.split("; ")
-        .find(row => row.startsWith(name+"="))
-        ?.split("=")[1];
-}
 
 const csrftoken = getCookie("csrftoken");
 
@@ -27,8 +23,8 @@ createBtn.onclick = async () => {
         },
         body:JSON.stringify({name:room})
     });
-
     if(res.ok) goToRoom(room);
+    else alert("Room already exists");
 };
 
 findBtn.onclick = async () => {
