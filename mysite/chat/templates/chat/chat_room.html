@@ -1,0 +1,32 @@
+
+{% load static %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chat Room</title>
+
+</head>
+<body>
+
+<div id="chat-container">
+    <h2>Chat Room: <span id="room-name-display"></span></h2>
+    <div id="messagesDOM"></div>
+
+    <input id="message-input" type="text" placeholder="Type message...">
+    <button id="message-submit">Send</button>
+</div>
+
+{{ username|json_script:"username" }}
+{{ room_name|json_script:"room_name" }}
+{{ room_id|json_script:"room_id" }}
+
+<script>
+    const MESSAGE_API = "{% url 'message-list' %}";
+</script>
+
+<script src="{% static 'chat/js/chat_room.js' %}"></script>
+</body>
+</html>

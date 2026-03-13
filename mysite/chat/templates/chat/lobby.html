@@ -1,0 +1,25 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lobby</title>
+</head>
+
+<body>
+
+<h1>{{ user }}</h1>
+
+<input id="room" type="text" placeholder="Room name">
+<button id="create">Create</button>
+<button id="find">Find</button>
+
+<script>
+    const API = "{% url 'group-list' %}";
+</script>
+
+<script src="{% static 'chat/js/lobby.js' %}"></script>
+
+</body>
+</html>
