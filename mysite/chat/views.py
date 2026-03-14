@@ -1,9 +1,12 @@
 from django.contrib.auth import login
 from django.contrib.auth.views import LoginView
+from django.http import HttpResponseForbidden
 from django.shortcuts import render, redirect
 from django.urls import re_path, reverse
 from django.views import View
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from rest_framework import status
+from rest_framework.response import Response
 
 from chat.models import Group
 
@@ -14,11 +17,16 @@ class LobbyView(View):
 
 class RoomView(View):
     def get(self, request, room_name):
-        room_id = Group.objects.get(name=room_name).pk
+        group = Group.objects.get(name=room_name)
+        room_id = group.pk
+        administrators = group.administrators.all()
+        if request.user not in group.users.all():
+            return HttpResponseForbidden()
         return render(request, 'chat/chat_room.html', context={
             'room_name': room_name,
             'username': request.user.username,
-            'room_id': room_id
+            'room_id': room_id,
+            'administrators': administrators,
         })
 
 class RegisterView(View):

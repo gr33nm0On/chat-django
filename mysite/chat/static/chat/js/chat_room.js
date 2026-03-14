@@ -1,5 +1,3 @@
-import { getCookie } from "./utils.js";
-
 const username = JSON.parse(document.getElementById("username").textContent);
 const room_name = JSON.parse(document.getElementById("room_name").textContent);
 const room_id = JSON.parse(document.getElementById("room_id").textContent);

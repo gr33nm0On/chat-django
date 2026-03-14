@@ -18,6 +18,29 @@
     <input id="message-input" type="text" placeholder="Type message...">
     <button id="message-submit">Send</button>
 </div>
+{% if user in administrators %}
+    <input type="text" id="invite-input" placeholder="Enter username to invite">
+    <button id="invite-submit">Invite</button>
+{% endif %}
+
+<script>
+    const inviteBtn = document.getElementById("invite-submit");
+    const inviteInp = document.getElementById("invite-input");
+    const USER_USERNAME_API = "/api/user/?username=";
+    const GROUP_INVITE_API = "/api/group/" + {{ room_id }} + "/invite/?id=";
+    inviteBtn.addEventListener("click", function() {
+
+        fetch(USER_USERNAME_API + encodeURIComponent(inviteInp.value))
+        .then(response => response.json())
+        .then(json => {
+            const userId = json[0].id;
+
+            fetch(GROUP_INVITE_API + encodeURIComponent(userId));
+        })
+
+        inviteInp.value = "";
+    })
+</script>
 
 {{ username|json_script:"username" }}
 {{ room_name|json_script:"room_name" }}
@@ -27,6 +50,8 @@
     const MESSAGE_API = "{% url 'message-list' %}";
 </script>
 
+<script src="{% static 'chat/js/utils.js' %}"></script>
 <script src="{% static 'chat/js/chat_room.js' %}"></script>
+
 </body>
 </html>

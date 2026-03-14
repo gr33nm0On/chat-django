@@ -6,9 +6,9 @@ from chat.api.views import MessageViewSet, UserViewSet, GroupViewSet
 from chat.views import RegisterView
 
 router = DefaultRouter()
-router.register('message', MessageViewSet)
+router.register('message', MessageViewSet, basename='message')
 router.register('user', UserViewSet)
-router.register('group', GroupViewSet)
+router.register('group', GroupViewSet, basename='group')
 
 urlpatterns = [
     path('', include(router.urls)),

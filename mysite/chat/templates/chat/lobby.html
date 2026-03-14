@@ -9,7 +9,17 @@
 
 <body>
 
-<h1>{{ user }}</h1>
+<h1>{{ user }}</h1>>
+
+<div class="container">
+    <h3>Groups list</h3>
+    <ul id="groups-list"></ul>
+</div>
+
+<div class="container">
+    <h3>Invites list</h3>
+    <ul id="invites-list"></ul>
+</div>
 
 <input id="room" type="text" placeholder="Room name">
 <button id="create">Create</button>
@@ -17,8 +27,11 @@
 
 <script>
     const API = "{% url 'group-list' %}";
+    const USER_GROUPS_API = "/api/user/" + encodeURIComponent({{ user.id }}) + "/";
+    const USER_INVITES_API = "/api/user/" + encodeURIComponent({{ user.id }}) + "/";
 </script>
 
+<script src="{% static 'chat/js/utils.js' %}"></script>
 <script src="{% static 'chat/js/lobby.js' %}"></script>
 
 </body>
