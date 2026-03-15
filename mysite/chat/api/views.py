@@ -7,6 +7,7 @@ from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnl
 from rest_framework.response import Response
 from rest_framework.viewsets import ModelViewSet
 
+from chat.api.paginators import MessagePagination
 from chat.api.permissions import IsMember
 from chat.api.serialisers import MessageSerializer, UserSerializer, GroupSerializer
 from chat.models import Message, User, Group
@@ -16,12 +17,13 @@ class MessageViewSet(ModelViewSet):
     serializer_class = MessageSerializer
     filterset_fields = ['group']
     permission_classes = [IsAuthenticated]
+    pagination_class = MessagePagination
 
     def get_queryset(self):
         if not self.request.user.is_authenticated:
             return Message.objects.none()
-        group_ids = list(self.request.user.groups.values_list('id', flat=True))
-        return Message.objects.all().filter(group__in=group_ids)
+        group_ids = list(self.request.user.chat_groups.values_list('id', flat=True))
+        return Message.objects.all().order_by('-created_at').filter(group__in=group_ids)
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
@@ -45,11 +47,6 @@ class GroupViewSet(ModelViewSet):
         if request.user not in group.users.all():
             return Response(status=status.HTTP_403_FORBIDDEN)
         serializer = GroupSerializer(group)
-        return Response(serializer.data)
-
-    def list(self, request, *args, **kwargs):
-        queryset = Group.objects.filter(users=request.user)
-        serializer = GroupSerializer(queryset, many=True)
         return Response(serializer.data)
 
     def create(self, request, *args, **kwargs):

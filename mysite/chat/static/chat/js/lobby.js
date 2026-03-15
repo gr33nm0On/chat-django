@@ -45,10 +45,6 @@ findBtn.onclick = async () => {
     } else alert("Room not found");
 };
 
-roomInput.addEventListener("keypress", e => {
-    if (e.key === "Enter") findBtn.click();
-});
-
 function loadGroups() {
     const groupsList = document.getElementById("groups-list");
     fetch(USER_GROUPS_API)
@@ -100,4 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
     loadGroups();
     loadInvites();
     roomInput.focus();
+    roomInput.addEventListener("keypress", e => {
+        if (e.key === "Enter") findBtn.click();
+    });
 });

@@ -1,16 +1,9 @@
+from django.db.models import ForeignKey
 from rest_framework import serializers
 from django.contrib.auth.models import User
 from rest_framework.exceptions import ValidationError
 
 from chat.models import Message, Group
-
-
-class MessageSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Message
-        fields = ['id', 'user', 'content', 'created_at', 'updated_at', 'group']
-        read_only_fields = ['id', 'created_at', 'updated_at']
-
 
 class GroupSerializer(serializers.ModelSerializer):
     users = serializers.PrimaryKeyRelatedField(
@@ -52,3 +45,19 @@ class UserSerializer(serializers.ModelSerializer):
         model = User
         fields = ['id', 'username', 'groups', 'chat_invites']
         read_only_fields = ['id', 'username']
+
+class MessageSerializer(serializers.ModelSerializer):
+    user = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Message
+        fields = ['id', 'user', 'content', 'created_at', 'updated_at', 'group']
+        read_only_fields = ['id', 'created_at', 'updated_at']
+
+    def get_user(self, obj):
+        return {
+            "id": obj.user.id,
+            "username": obj.user.username
+        }
+
+
