@@ -1,0 +1,58 @@
+{% extends "chat/base.html" %}
+{% load static %}
+
+{% block style %}
+<link rel="stylesheet" href="{% static 'chat/css/chat_room.css' %}" >
+{% endblock %}
+
+{% block content %}
+<div id="chat-wrapper">
+    <div id="chat-container">
+        <div id="header-chat">Chat Room: <span id="room-name-display"></span></div>
+        <div id="messagesDOM"></div>
+
+        <div id="message-block">
+            <input id="message-input" type="text" placeholder="Type message...">
+            <button id="message-submit">Send</button>
+        </div>
+    </div>
+
+    {% if user in administrators %}
+    <div id="invite-container">
+        <h3>Invite User</h3>
+        <input type="text" id="invite-input" placeholder="Enter username to invite">
+        <button id="invite-submit">Invite</button>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    const inviteBtn = document.getElementById("invite-submit");
+    const inviteInp = document.getElementById("invite-input");
+    const USER_USERNAME_API = "/api/user/?username=";
+    const GROUP_INVITE_API = "/api/group/" + {{ room_id }} + "/invite/?id=";
+    if (inviteBtn) {
+        inviteBtn.addEventListener("click", function() {
+            fetch(USER_USERNAME_API + encodeURIComponent(inviteInp.value))
+            .then(response => response.json())
+            .then(json => {
+                const userId = json[0].id;
+                fetch(GROUP_INVITE_API + encodeURIComponent(userId));
+            });
+            inviteInp.value = "";
+        });
+    }
+</script>
+
+{{ user.username|json_script:"username" }}
+{{ user.id|json_script:"user_id" }}
+{{ room_name|json_script:"room_name" }}
+{{ room_id|json_script:"room_id" }}
+
+<script>
+    const MESSAGE_API = "{% url 'message-list' %}";
+</script>
+
+<script src="{% static 'chat/js/utils.js' %}"></script>
+<script src="{% static 'chat/js/chat_room.js' %}"></script>
+{% endblock %}
