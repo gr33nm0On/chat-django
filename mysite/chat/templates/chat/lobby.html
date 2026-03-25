@@ -1,0 +1,50 @@
+{% extends "chat/base.html" %}
+{% load static %}
+
+{% block style %}
+<link rel="stylesheet" href="{% static 'chat/css/forms.css' %}">
+{% endblock %}
+
+{% block title %}Lobby{% endblock %}
+
+{% block content %}
+
+<div class="header">
+Lobby — {{ user.username }}
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Groups</h3>
+<ul id="groups-list"></ul>
+</div>
+
+<div class="card">
+<h3>Invites</h3>
+<ul id="invites-list"></ul>
+</div>
+
+</div>
+
+<div class="controls">
+<input id="room" type="text" placeholder="Room name">
+<button id="create">Create</button>
+<button id="find">Find</button>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+const USER_ID = "{{ user.id|escapejs }}";
+const API = "{% url 'group-list' %}";
+const USER_GROUPS_API = "/api/user/" + encodeURIComponent({{ user.id }}) + "/";
+const USER_INVITES_API = "/api/user/" + encodeURIComponent({{ user.id }}) + "/";
+</script>
+
+<script src="{% static 'chat/js/utils.js' %}"></script>
+<script src="{% static 'chat/js/lobby.js' %}"></script>
+
+{% endblock %}
